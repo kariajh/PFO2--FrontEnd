@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ruva · Construcción moderna</title>
+  <!-- Tipografías Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAFAF9;
+      color: #374151;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.8rem;
+    }
+
+    /* ===== PALETA DE COLORES ===== */
+    :root {
+      --primary: #111827;
+      --secondary: #6B7280;
+      --accent: #D6C6A8;
+      --bg: #FAFAF9;
+      --text: #374151;
+      --white: #FFFFFF;
+      --border-light: #e5e7eb;
+    }
+
+    /* ===== BOTONES ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 2.2rem;
+      border-radius: 2.8rem;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background-color: var(--primary);
+      color: white;
+      letter-spacing: 0.3px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn:hover {
+      background-color: #1f2937;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 24px -10px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--secondary);
+      max-width: 600px;
+      margin: 0 auto 3rem auto;
+    }
+
+    /* ===== HEADER / NAVEGACIÓN ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 250, 249, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(209, 213, 219, 0.4);
+      padding: 1rem 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.9rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+      position: relative;
+      padding: 0.3rem 0;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Enlace Portada destacado */
+    .nav-link.portada-link {
+      background: var(--accent);
+      color: #111827;
+      padding: 0.5rem 1.3rem;
+      border-radius: 2rem;
+      font-weight: 600;
+    }
+
+    .nav-link.portada-link:hover {
+      background: #c7b89a;
+    }
+
+    .nav-link.portada-link::after {
+      display: none;
+    }
+
+    #menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      padding: 3.5rem 0 5.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-highlight {
+      color: var(--accent);
+      background: linear-gradient(to right, #111827, #2d3748);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--secondary);
+      margin-bottom: 2.2rem;
+      max-width: 90%;
+    }
+
+    .hero-image {
+      border-radius: 2.5rem;
+      overflow: hidden;
+      box-shadow: 25px 25px 45px rgba(0, 0, 0, 0.07);
+    }
+
+    .hero-image img {
+      object-fit: cover;
+      width: 100%;
+      aspect-ratio: 4/3;
+    }
+
+    /* ===== SOBRE NOSOTROS ===== */
+    .about {
+      padding: 5.5rem 0;
+      background: linear-gradient(180deg, #FAFAF9 0%, #f4f2ed 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.8rem;
+      align-items: center;
+    }
+
+    .about-image img {
+      border-radius: 2rem;
+      box-shadow: 18px 18px 35px rgba(0, 0, 0, 0.05);
+    }
+
+    .about-text p {
+      color: var(--text);
+      margin-bottom: 1.3rem;
+      font-size: 1.05rem;
+    }
+
+    .stat-inline {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    /* ===== SERVICIOS ===== */
+    .services {
+      padding: 5.5rem 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2.2rem 1.9rem;
+      border-radius: 2rem;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s ease;
+      border: 1px solid #f0f0ec;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 38px -14px rgba(0, 0, 0, 0.1);
+      border-color: var(--accent);
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      background: #f3f4f6;
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1.2rem;
+      color: var(--primary);
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      font-weight: 650;
+    }
+
+    .service-card p {
+      color: var(--secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ===== PROYECTOS ===== */
+    .projects {
+      padding: 5.5rem 0;
+      background: #f9f8f6;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 1.8rem;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      transform: scale(1.02);
+    }
+
+    .project-card img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+
+    .project-info {
+      padding: 1.5rem 1.5rem 1.8rem;
+    }
+
+    .project-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-info p {
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    /* ===== TESTIMONIOS ===== */
+    .testimonials {
+      padding: 5.5rem 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 2.2rem;
+      border-radius: 2rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .quote {
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.7;
+      position: relative;
+    }
+
+    .quote::before {
+      content: "“";
+      font-size: 3.2rem;
+      color: var(--accent);
+      position: absolute;
+      left: -8px;
+      top: -22px;
+      opacity: 0.8;
+    }
+
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.3rem;
+    }
+
+    .client-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ddd;
+    }
+
+    .client-name {
+      font-weight: 650;
+      color: var(--primary);
+    }
+
+    .client-role {
+      font-size: 0.85rem;
+      color: var(--secondary);
+    }
+
+    /* ===== CONTACTO ===== */
+    .contact {
+      padding: 5.5rem 0;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3rem;
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2.8rem;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f0f0ec;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 0.95rem 1.2rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 1.2rem;
+      font-family: 'Inter', sans-serif;
+      background: #FAFAF9;
+      transition: border 0.2s;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(214, 198, 168, 0.25);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--primary);
+      color: #e5e7eb;
+      padding: 3.5rem 0 2rem;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .footer-brand {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .footer-links h4 {
+      color: white;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 0.3rem;
+    }
+
+    .social-icons a {
+      background: #1f2937;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7eb;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 1.2rem;
+    }
+
+    .social-icons a:hover {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #374151;
+      padding-top: 1.8rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.3rem;
+      }
+
+      #menu-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: white;
+        padding: 1.8rem 1.5rem;
+        gap: 1.3rem;
+        margin-top: 1rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.06);
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+
+      .contact-wrapper {
+        padding: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stat-inline {
+        gap: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Ruva<span>.</span></a>
+      <button id="menu-toggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+        <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+        <li><a href="#testimonios" class="nav-link">Testimonios</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="index.html" class="nav-link portada-link">Portada</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>Construimos <br><span class="hero-highlight">espacios que inspiran</span></h1>
+          <p class="hero-description">
+            En Ruva transformamos ideas en estructuras sólidas con diseño contemporáneo, materiales nobles y un equipo que prioriza la excelencia.
+          </p>
+          <a href="#contacto" class="btn">Solicitar presupuesto</a>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Obra moderna Ruva">
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="nosotros" class="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.pexels.com/photos/2138126/pexels-photo-2138126.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Arquitectos Ruva">
+        </div>
+        <div class="about-text">
+          <h2 class="section-title">Sobre Ruva</h2>
+          <p>Desde 2012, combinamos ingeniería de precisión y diseño funcional. Creemos en la construcción sustentable y en la comunicación transparente con cada cliente.</p>
+          <p>Nuestro equipo multidisciplinario abarca desde arquitectos hasta maestros especializados, garantizando acabados impecables.</p>
+          <div class="stat-inline">
+            <div class="stat-item"><span class="stat-number">+150</span><span class="stat-label">Proyectos</span></div>
+            <div class="stat-item"><span class="stat-number">12</span><span class="stat-label">Años exp.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="services container">
+      <h2 class="section-title" style="text-align: center;">Nuestros servicios</h2>
+      <p class="section-subtitle" style="text-align: center;">Soluciones integrales para cada etapa de tu proyecto.</p>
+      <div class="services-grid">
+        <div class="service-card"><div class="service-icon">🏗️</div><h3>Obra nueva</h3><p>Construcción desde cero con planificación detallada y diseño contemporáneo.</p></div>
+        <div class="service-card"><div class="service-icon">🔨</div><h3>Remodelaciones</h3><p>Transformamos espacios optimizando iluminación, distribución y confort.</p></div>
+        <div class="service-card"><div class="service-icon">📐</div><h3>Dirección de obra</h3><p>Gestión técnica para cumplir plazos y presupuesto sin desvíos.</p></div>
+        <div class="service-card"><div class="service-icon">🌿</div><h3>Sustentable</h3><p>Materiales ecológicos y eficiencia energética sin renunciar al diseño.</p></div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="projects">
+      <div class="container">
+        <h2 class="section-title" style="text-align: center;">Proyectos destacados</h2>
+        <p class="section-subtitle" style="text-align: center;">Algunas de nuestras obras recientes.</p>
+        <div class="projects-grid">
+          <div class="project-card">
+            <img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Vivienda moderna">
+            <div class="project-info"><h3>Residencial Arenales</h3><p>Vivienda unifamiliar · 320 m²</p></div>
+          </div>
+          <div class="project-card">
+            <img src="https://images.pexels.com/photos/186077/pexels-photo-186077.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Edificio oficinas">
+            <div class="project-info"><h3>Oficinas Central Park</h3><p>Reforma integral · 850 m²</p></div>
+          </div>
+          <div class="project-card">
+            <img src="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Interior loft">
+            <div class="project-info"><h3>Loft Monterrey</h3><p>Diseño interior · 110 m²</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="testimonials container">
+      <h2 class="section-title" style="text-align: center;">Lo que dicen nuestros clientes</h2>
+      <p class="section-subtitle" style="text-align: center;">Historias reales de confianza construida.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="quote">Ruva superó nuestras expectativas. La casa quedó exactamente como la soñamos, y el proceso fue transparente.</p>
+          <div class="client-info"><img class="client-img" src="https://images.pexels.com/photos/3777943/pexels-photo-3777943.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Martín"><div><div class="client-name">Martín G.</div><div class="client-role">Propietario</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <p class="quote">Profesionalismo absoluto. Entregaron la oficina comercial antes del plazo y con un acabado impecable.</p>
+          <div class="client-info"><img class="client-img" src="https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Laura"><div><div class="client-name">Laura M.</div><div class="client-role">Directora</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <p class="quote">Recomiendo a Ruva por su atención al detalle. La reforma de nuestro departamento quedó espectacular.</p>
+          <div class="client-info"><img class="client-img" src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Diego"><div><div class="client-name">Diego R.</div><div class="client-role">Ingeniero</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact container">
+      <div class="contact-wrapper">
+        <div>
+          <h2 class="section-title">Hablemos de tu proyecto</h2>
+          <p style="color: var(--secondary); margin: 1rem 0 1.8rem;">Completa el formulario y te contactaremos en menos de 24 horas.</p>
+          <p>📞 +54 11 5678-1234</p>
+          <p style="margin-top:0.4rem;">✉️ contacto@ruvaconstruye.com</p>
+        </div>
+        <form class="contact-form" id="contactForm" action="#" method="post">
+          <div class="form-group"><label for="name">Nombre</label><input type="text" id="name" placeholder="Ej. María López" required></div>
+          <div class="form-group"><label for="email">Correo electrónico</label><input type="email" id="email" placeholder="maria@correo.com" required></div>
+          <div class="form-group"><label for="message">Mensaje</label><textarea id="message" rows="4" placeholder="Cuéntanos sobre tu idea..."></textarea></div>
+          <button type="submit" class="btn" style="align-self: flex-start;">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-brand">Ruva<span style="color: #D6C6A8;">.</span></div><p style="color:#9ca3af; margin-top:0.5rem;">Construcción de vanguardia.</p></div>
+        <div class="footer-links"><h4>Navegación</h4><ul><li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#proyectos">Proyectos</a></li></ul></div>
+        <div class="footer-links"><h4>Legal</h4><ul><li><a href="#">Aviso de privacidad</a></li><li><a href="#">Términos</a></li></ul></div>
+        <div>
+          <h4 style="color:white; margin-bottom:1rem;">Redes</h4>
+          <div class="social-icons">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="LinkedIn">🔗</a>
+            <a href="#" aria-label="Facebook">📘</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 Ruva Construcciones. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const toggleBtn = document.getElementById('menu-toggle');
+      const navMenu = document.getElementById('nav-menu');
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          toggleBtn.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            toggleBtn.textContent = '☰';
+          });
+        });
+      }
+      const form = document.getElementById('contactForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('Gracias por tu mensaje. (Simulación) Te contactaremos pronto.');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

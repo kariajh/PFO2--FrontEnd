@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ruva · Portada del proyecto</title>
+  <!-- Tipografías limpias -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FAFAF9;
+      color: #374151;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    /* ===== PALETA RUVA ===== */
+    :root {
+      --primary: #111827;
+      --secondary: #6B7280;
+      --accent: #D6C6A8;
+      --bg: #FAFAF9;
+      --text: #374151;
+      --white: #FFFFFF;
+    }
+
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+    .cover-shell {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .cover-hero {
+      background: var(--white);
+      border-radius: 2.8rem;
+      padding: 3.5rem 2.8rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(214, 198, 168, 0.3);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    /* ===== TIPOGRAFÍA ===== */
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(214, 198, 168, 0.15);
+      padding: 0.45rem 1.4rem;
+      border-radius: 2rem;
+      display: inline-block;
+    }
+
+    #cover-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 8vw, 5rem);
+      color: var(--primary);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 0.2rem 0 0.5rem;
+    }
+
+    .cover-copy {
+      font-size: 1.15rem;
+      color: var(--secondary);
+      max-width: 500px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+
+    /* ===== TARJETAS DE ACCESO ===== */
+    .cover-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      width: 100%;
+      margin-top: 1.2rem;
+    }
+
+    .access-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      background: #FAFAF9;
+      border: 1px solid #e5e7eb;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.8rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      position: relative;
+      gap: 0.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .access-card:hover {
+      border-color: var(--accent);
+      background: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 18px 28px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    .access-card span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .access-card strong {
+      font-size: 1.25rem;
+      font-weight: 650;
+      color: var(--primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .access-card small {
+      font-size: 0.9rem;
+      color: #6B7280;
+      font-weight: 400;
+    }
+
+    /* Línea decorativa sutil a la izquierda en hover */
+    .access-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      height: 40%;
+      width: 4px;
+      background: var(--accent);
+      border-radius: 0 8px 8px 0;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .access-card:hover::before {
+      opacity: 1;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem 0.8rem;
+      }
+
+      .cover-hero {
+        padding: 2.5rem 1.5rem;
+        border-radius: 2rem;
+      }
+
+      .access-card {
+        padding: 1.3rem 1.4rem;
+      }
+
+      .access-card strong {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body class="cover-page">
+  <main class="cover-shell">
+    <section class="cover-hero" aria-labelledby="cover-title">
+      <p class="eyebrow">Proyecto PFO2</p>
+      <h1 id="cover-title">Ruva</h1>
+      <p class="cover-copy">
+        Portada de acceso para revisar el prompt original y las dos landing pages generadas para la constructora.
+      </p>
+      <div class="cover-actions" aria-label="Accesos directos">
+        <a class="access-card" href="prompt.txt">
+          <span>Link 1</span>
+          <strong>Texto plano del prompt utilizado</strong>
+        </a>
+        <a class="access-card" href="agente-uno.html">
+          <span>Link 2</span>
+          <strong>Landing Page generada por DeepSeek - Agente 1</strong>
+          <small>Modelo de lenguaje: DeepSeek-V3</small>
+        </a>
+        <a class="access-card" href="agente-dos.html">
+          <span>Link 3</span>
+          <strong>Landing Page generada por Claude IA - Agente 2</strong>
+          <small>Modelo de lenguaje: Sonnet-4.6</small>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

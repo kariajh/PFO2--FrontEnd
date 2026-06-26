@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruva Constructora — Construimos con propósito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --c-primary:    #111827;
+      --c-secondary:  #6B7280;
+      --c-accent:     #D6C6A8;
+      --c-accent-dk:  #BDA987;
+      --c-bg:         #FAFAF9;
+      --c-text:       #374151;
+      --c-white:      #FFFFFF;
+      --c-muted:      #E5E1DA;
+
+      --ff-display: 'Montserrat', sans-serif;
+      --ff-body:    'Inter', sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 18px;
+
+      --shadow-card: 0 2px 16px rgba(17,24,39,.07);
+      --shadow-hover: 0 8px 32px rgba(17,24,39,.13);
+
+      --transition: 0.28s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background-color: var(--c-bg);
+      color: var(--c-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a { text-decoration: none; color: inherit; }
+
+    ul { list-style: none; }
+
+    /* ─── UTILITIES ────────────────────────────────────────────── */
+    .container {
+      width: min(1160px, 100%);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    .section-label {
+      font-family: var(--ff-display);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--c-accent-dk);
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--c-primary);
+      margin-top: .6rem;
+    }
+
+    .section-title span { color: var(--c-accent-dk); }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--c-secondary);
+      max-width: 52ch;
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-family: var(--ff-display);
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      border-radius: var(--radius-sm);
+      padding: .85rem 1.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--c-accent);
+      color: var(--c-primary);
+    }
+    .btn-primary:hover {
+      background: var(--c-accent-dk);
+      box-shadow: 0 4px 20px rgba(214,198,168,.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255,255,255,.35);
+      color: var(--c-white);
+    }
+    .btn-outline:hover {
+      border-color: var(--c-accent);
+      color: var(--c-accent);
+    }
+
+    .btn-dark {
+      background: var(--c-primary);
+      color: var(--c-white);
+    }
+    .btn-dark:hover {
+      background: #1f2937;
+      transform: translateY(-1px);
+    }
+
+    /* ─── FADE-IN ANIMATION ─────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       HEADER / NAV
+    ══════════════════════════════════════════════════════════════ */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      transition: background var(--transition), box-shadow var(--transition);
+      padding: 1.1rem 0;
+    }
+
+    #header.scrolled {
+      background: rgba(17,24,39,.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(214,198,168,.15);
+      padding: .75rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--c-white);
+      letter-spacing: -.02em;
+    }
+
+    .nav-logo span {
+      color: var(--c-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.75);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -3px;
+      width: 0; height: 2px;
+      background: var(--c-accent);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--c-white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-family: var(--ff-display);
+      font-size: .83rem;
+      font-weight: 600;
+      background: var(--c-accent);
+      color: var(--c-primary);
+      padding: .55rem 1.4rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+    .nav-cta:hover { background: var(--c-accent-dk); }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: .4rem;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--c-white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 1.2rem;
+      padding: 1.5rem;
+      background: var(--c-primary);
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 800;
+      padding-top: 5.5rem;
+      transform: translateY(-110%);
+      transition: transform .38s cubic-bezier(.4,0,.2,1);
+    }
+    .nav-mobile.open { transform: translateY(0); }
+    .nav-mobile a {
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.8);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding-bottom: 1rem;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      background: var(--c-primary);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 6rem 0 4rem;
+    }
+
+    /* Imagen de fondo sutil para el hero en mobile */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.pexels.com/photos/585419/pexels-photo-585419.jpeg?auto=compress&cs=tinysrgb&w=1400');
+      background-size: cover;
+      background-position: center;
+      opacity: .08;
+      pointer-events: none;
+    }
+
+    /* Signature element: diagonal construction-line grid */
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-grid-lines::before,
+    .hero-grid-lines::after {
+      content: '';
+      position: absolute;
+      background: rgba(214,198,168,.07);
+    }
+    .hero-grid-lines::before {
+      width: 2px;
+      top: -10%; bottom: -10%;
+      left: 62%;
+      transform: rotate(8deg);
+    }
+    .hero-grid-lines::after {
+      width: 2px;
+      top: -10%; bottom: -10%;
+      left: 68%;
+      transform: rotate(8deg);
+    }
+
+    /* Additional diagonal lines via SVG */
+    .hero-diagonals {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: var(--ff-display);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      border: 1px solid rgba(214,198,168,.3);
+      padding: .4rem .9rem;
+      border-radius: 100px;
+      margin-bottom: 1.4rem;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--c-accent);
+    }
+
+    .hero-heading {
+      font-family: var(--ff-display);
+      font-size: clamp(2.8rem, 6.5vw, 4.8rem);
+      font-weight: 800;
+      line-height: 1.04;
+      color: var(--c-white);
+      letter-spacing: -.03em;
+    }
+
+    .hero-heading em {
+      font-style: normal;
+      color: var(--c-accent);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: rgba(255,255,255,.6);
+      max-width: 46ch;
+      margin-top: 1.4rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2.2rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .hero-stat-number {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--c-white);
+      letter-spacing: -.03em;
+    }
+
+    .hero-stat-number span { color: var(--c-accent); }
+
+    .hero-stat-label {
+      font-size: .8rem;
+      color: rgba(255,255,255,.45);
+      margin-top: .15rem;
+    }
+
+    /* Hero visual block */
+    .hero-visual {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .hero-visual {
+        display: flex;
+        justify-content: flex-end;
+        position: relative;
+      }
+    }
+
+    .hero-img-frame {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .hero-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform .6s ease;
+    }
+
+    .hero-img-main:hover img { transform: scale(1.03); }
+
+    /* Overlay oscuro suave sobre la foto del hero */
+    .hero-img-main::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(17,24,39,.25) 0%,
+        rgba(17,24,39,.05) 60%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--c-accent);
+      color: var(--c-primary);
+      padding: 1.1rem 1.4rem;
+      border-radius: var(--radius-md);
+      font-family: var(--ff-display);
+      box-shadow: 0 8px 28px rgba(214,198,168,.35);
+    }
+
+    .hero-img-badge strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .hero-img-badge span {
+      font-size: .72rem;
+      font-weight: 600;
+      opacity: .7;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       SOBRE NOSOTROS
+    ══════════════════════════════════════════════════════════════ */
+    #about {
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      background: var(--c-white);
+    }
+
+    .about-inner {
+      display: grid;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .about-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-img-block {
+      width: 100%;
+      aspect-ratio: 1.1/1;
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Overlay suave para cohesión con la paleta */
+    .about-img-block::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 60%,
+        rgba(17,24,39,.18) 100%
+      );
+      pointer-events: none;
+    }
+
+    .about-accent-line {
+      position: absolute;
+      top: 2rem; right: -1rem;
+      width: 5px;
+      height: 60%;
+      background: var(--c-accent);
+      border-radius: 3px;
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .about-value {
+      padding: 1.1rem 1.2rem;
+      border-radius: var(--radius-md);
+      background: var(--c-bg);
+      border: 1px solid var(--c-muted);
+    }
+
+    .about-value-icon {
+      font-size: 1.4rem;
+      margin-bottom: .5rem;
+    }
+
+    .about-value h4 {
+      font-family: var(--ff-display);
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--c-primary);
+    }
+
+    .about-value p {
+      font-size: .8rem;
+      color: var(--c-secondary);
+      margin-top: .25rem;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       SERVICIOS
+    ══════════════════════════════════════════════════════════════ */
+    #services {
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      background: var(--c-bg);
+    }
+
+    .services-header {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    @media (min-width: 700px) {
+      .services-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+
+    .services-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    }
+
+    .service-card {
+      background: var(--c-white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--c-muted);
+      border-bottom: 3px solid transparent;
+      transition: var(--transition);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      border-bottom-color: var(--c-accent);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 50px; height: 50px;
+      background: var(--c-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--c-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--c-primary);
+    }
+
+    .service-card p {
+      font-size: .9rem;
+      color: var(--c-secondary);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .service-link {
+      font-family: var(--ff-display);
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--c-accent-dk);
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      transition: gap var(--transition);
+    }
+
+    .service-card:hover .service-link { gap: .7rem; }
+
+    /* ══════════════════════════════════════════════════════════════
+       TESTIMONIOS
+    ══════════════════════════════════════════════════════════════ */
+    #testimonials {
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      background: var(--c-primary);
+      overflow: hidden;
+    }
+
+    #testimonials .section-title { color: var(--c-white); }
+    #testimonials .section-label { color: var(--c-accent); }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .testimonials-header .section-subtitle {
+      color: rgba(255,255,255,.5);
+      margin-inline: auto;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .testimonial-card:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(214,198,168,.3);
+    }
+
+    .testimonial-quote {
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--c-accent);
+      font-family: Georgia, serif;
+      margin-bottom: .5rem;
+      opacity: .6;
+    }
+
+    .testimonial-text {
+      font-size: .96rem;
+      color: rgba(255,255,255,.75);
+      line-height: 1.72;
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-top: 1.2rem;
+    }
+
+    .star { color: var(--c-accent); font-size: .9rem; }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--c-primary);
+    }
+
+    .author-name {
+      font-family: var(--ff-display);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--c-white);
+    }
+
+    .author-role {
+      font-size: .78rem;
+      color: rgba(255,255,255,.45);
+      margin-top: .1rem;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       CONTACTO
+    ══════════════════════════════════════════════════════════════ */
+    #contact {
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      background: var(--c-white);
+    }
+
+    .contact-inner {
+      display: grid;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .contact-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2.2rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-info-icon {
+      width: 40px; height: 40px;
+      min-width: 40px;
+      background: var(--c-bg);
+      border: 1px solid var(--c-muted);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .contact-info-text strong {
+      font-family: var(--ff-display);
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--c-primary);
+      display: block;
+    }
+
+    .contact-info-text span {
+      font-size: .88rem;
+      color: var(--c-secondary);
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    @media (min-width: 480px) {
+      .form-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+
+    .form-group label {
+      font-family: var(--ff-display);
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--c-primary);
+      letter-spacing: .02em;
+    }
+
+    .form-control {
+      font-family: var(--ff-body);
+      font-size: .92rem;
+      color: var(--c-text);
+      background: var(--c-bg);
+      border: 1.5px solid var(--c-muted);
+      border-radius: var(--radius-md);
+      padding: .8rem 1rem;
+      width: 100%;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--c-accent-dk);
+      box-shadow: 0 0 0 3px rgba(214,198,168,.2);
+      background: var(--c-white);
+    }
+
+    .form-control::placeholder { color: #aaa; }
+
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .form-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+      font-size: .82rem;
+      color: var(--c-secondary);
+      cursor: pointer;
+    }
+
+    .form-checkbox input {
+      width: 16px; height: 16px;
+      min-width: 16px;
+      margin-top: 2px;
+      accent-color: var(--c-accent-dk);
+      cursor: pointer;
+    }
+
+    .form-submit-wrap {
+      padding-top: .4rem;
+    }
+
+    /* Toast */
+    .form-toast {
+      display: none;
+      align-items: center;
+      gap: .7rem;
+      padding: 1rem 1.2rem;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      font-size: .88rem;
+      color: #166534;
+      margin-top: .5rem;
+    }
+    .form-toast.show { display: flex; }
+
+    /* ══════════════════════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════════════════════ */
+    #footer {
+      background: var(--c-primary);
+      padding: 4rem 0 2rem;
+      color: rgba(255,255,255,.6);
+    }
+
+    .footer-inner {
+      display: grid;
+      gap: 3rem;
+    }
+
+    @media (min-width: 700px) {
+      .footer-inner { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+    }
+
+    .footer-brand-name {
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--c-white);
+      letter-spacing: -.02em;
+    }
+
+    .footer-brand-name span { color: var(--c-accent); }
+
+    .footer-brand-desc {
+      font-size: .88rem;
+      line-height: 1.7;
+      margin-top: .9rem;
+      max-width: 30ch;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: .75rem;
+      margin-top: 1.6rem;
+    }
+
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+
+    .social-btn:hover {
+      background: var(--c-accent);
+      border-color: var(--c-accent);
+      color: var(--c-primary);
+    }
+
+    .footer-col h5 {
+      font-family: var(--ff-display);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--c-white);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+    }
+
+    .footer-col ul a {
+      font-size: .88rem;
+      color: rgba(255,255,255,.55);
+      transition: color var(--transition);
+    }
+
+    .footer-col ul a:hover { color: var(--c-accent); }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,.08);
+      margin: 2.5rem 0 1.5rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      font-size: .8rem;
+    }
+
+    @media (min-width: 600px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-bottom a { color: var(--c-accent); }
+    .footer-bottom a:hover { text-decoration: underline; }
+
+    /* ─── PROJECT GALLERY CARDS ───────────────────────────────── */
+    .project-card { box-shadow: var(--shadow-card); transition: transform var(--transition), box-shadow var(--transition); }
+    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .project-card img { transition: transform .55s ease; }
+    .project-card:hover img { transform: scale(1.06); }
+
+    /* ─── BACK TO TOP ──────────────────────────────────────────── */
+    #back-top {
+      position: fixed;
+      bottom: 1.8rem; right: 1.8rem;
+      width: 44px; height: 44px;
+      background: var(--c-accent);
+      color: var(--c-primary);
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      z-index: 500;
+      box-shadow: 0 4px 16px rgba(214,198,168,.45);
+    }
+
+    #back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #back-top:hover { transform: translateY(-3px); }
+
+    /* ─── RESPONSIVE TWEAKS ────────────────────────────────────── */
+    @media (max-width: 699px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile { display: flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════ -->
+  <header id="header" aria-label="Navegación principal">
+    <div class="container">
+      <nav class="nav-inner" aria-label="Menú principal">
+        <a href="#hero" class="nav-logo">RU<span>VA</span></a>
+
+        <ul class="nav-links" role="list">
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#services">Servicios</a></li>
+          <li><a href="#projects">Proyectos</a></li>
+          <li><a href="#testimonials">Clientes</a></li>
+          <li><a href="#contact">Contacto</a></li>
+          <li><a href="index.html">Portada</a></li>
+        </ul>
+
+        <a href="#contact" class="nav-cta" aria-label="Obtener presupuesto">Presupuesto gratis</a>
+
+        <button class="nav-hamburger" id="hamburger" aria-label="Menú móvil" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile nav overlay -->
+  <nav class="nav-mobile" id="mobileNav" aria-label="Menú móvil">
+    <a href="#about"         onclick="closeMobile()">Nosotros</a>
+    <a href="#services"      onclick="closeMobile()">Servicios</a>
+    <a href="#projects"      onclick="closeMobile()">Proyectos</a>
+    <a href="#testimonials"  onclick="closeMobile()">Clientes</a>
+    <a href="#contact"       onclick="closeMobile()">Contacto</a>
+    <a href="#contact" class="btn btn-primary" style="margin-top:.5rem" onclick="closeMobile()">Presupuesto gratis →</a>
+  </nav>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="hero" aria-label="Sección principal">
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+
+      <!-- Diagonal construction lines SVG -->
+      <svg class="hero-diagonals" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <line x1="55%" y1="0" x2="75%" y2="100%" stroke="rgba(214,198,168,0.05)" stroke-width="1.5"/>
+        <line x1="58%" y1="0" x2="78%" y2="100%" stroke="rgba(214,198,168,0.04)" stroke-width="1"/>
+        <line x1="40%" y1="100%" x2="65%" y2="0" stroke="rgba(214,198,168,0.03)" stroke-width="1"/>
+      </svg>
+
+      <div class="container">
+        <div class="hero-inner">
+          <!-- Copy -->
+          <div>
+            <div class="hero-tag">Constructora desde 2003</div>
+            <h1 class="hero-heading">
+              Construimos<br>lo que <em>imaginás.</em>
+            </h1>
+            <p class="hero-desc">
+              Obras civiles, arquitectura y proyectos industriales ejecutados con precisión técnica y materiales de primer nivel. Tu visión, nuestra estructura.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Cotizá tu proyecto →</a>
+              <a href="#services" class="btn btn-outline">Ver servicios</a>
+            </div>
+
+            <div class="hero-stats" aria-label="Estadísticas">
+              <div>
+                <div class="hero-stat-number">+320<span>.</span></div>
+                <div class="hero-stat-label">Proyectos entregados</div>
+              </div>
+              <div>
+                <div class="hero-stat-number">22<span>+</span></div>
+                <div class="hero-stat-label">Años de experiencia</div>
+              </div>
+              <div>
+                <div class="hero-stat-number">98<span>%</span></div>
+                <div class="hero-stat-label">Clientes satisfechos</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-img-frame">
+              <div class="hero-img-main">
+                <img
+                  src="https://images.pexels.com/photos/1117452/pexels-photo-1117452.jpeg?auto=compress&cs=tinysrgb&w=900&fit=crop&h=1100"
+                  alt="Edificio moderno en construcción"
+                  loading="eager"
+                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"
+                />
+              </div>
+              <div class="hero-img-badge">
+                <strong>A+</strong>
+                <span>Calidad Certificada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SOBRE NOSOTROS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-inner">
+
+          <!-- Visual -->
+          <div class="about-visual fade-in" aria-hidden="true">
+            <div class="about-img-block">
+              <img
+                src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=800&fit=crop&h=800"
+                alt="Equipo de profesionales en obra"
+                loading="lazy"
+                style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:inherit;"
+              />
+            </div>
+            <div class="about-accent-line"></div>
+          </div>
+
+          <!-- Copy -->
+          <div class="fade-in">
+            <span class="section-label">Quiénes somos</span>
+            <h2 class="section-title" id="about-title">Más de dos décadas <span>edificando</span> confianza</h2>
+            <p class="section-subtitle">
+              Somos una empresa constructora con sede en Argentina, especializada en proyectos residenciales, comerciales e industriales. Trabajamos con rigor técnico, plazos reales y un equipo de profesionales comprometidos con cada obra.
+            </p>
+            <p style="font-size:.92rem;color:var(--c-secondary);margin-top:1rem;line-height:1.7;">
+              Desde nuestros comienzos en 2003, entendemos que construir no es solo levantar paredes: es materializar sueños, respetar presupuestos y dejar una marca duradera en el paisaje urbano.
+            </p>
+
+            <div class="about-values" style="margin-top:2rem;">
+              <div class="about-value">
+                <div class="about-value-icon">🏗️</div>
+                <h4>Ingeniería certificada</h4>
+                <p>Equipo técnico con habilitaciones nacionales.</p>
+              </div>
+              <div class="about-value">
+                <div class="about-value-icon">📐</div>
+                <h4>Diseño preciso</h4>
+                <p>Planos BIM y gestión digital del proyecto.</p>
+              </div>
+              <div class="about-value">
+                <div class="about-value-icon">🌱</div>
+                <h4>Construcción sustentable</h4>
+                <p>Materiales eficientes y residuos minimizados.</p>
+              </div>
+              <div class="about-value">
+                <div class="about-value-icon">🤝</div>
+                <h4>Compromiso real</h4>
+                <p>Plazos cumplidos y comunicación constante.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:2rem;">
+              <a href="#contact" class="btn btn-dark">Trabajemos juntos →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SERVICIOS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="services-header">
+          <div class="fade-in">
+            <span class="section-label">Lo que hacemos</span>
+            <h2 class="section-title" id="services-title">Servicios <span>integrales</span></h2>
+          </div>
+          <div class="fade-in" style="flex-shrink:0;">
+            <a href="#contact" class="btn btn-dark" style="white-space:nowrap;">Consultá sin cargo →</a>
+          </div>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card fade-in">
+            <div class="service-icon">🏠</div>
+            <h3>Construcción residencial</h3>
+            <p>Casas y edificios de vivienda desde cero o ampliaciones. Acompañamos cada etapa, desde el proyecto hasta la entrega de llaves.</p>
+            <span class="service-link">Ver más →</span>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-icon">🏢</div>
+            <h3>Obras comerciales</h3>
+            <p>Locales, oficinas y centros comerciales. Diseñamos espacios funcionales que potencian la experiencia de tus clientes.</p>
+            <span class="service-link">Ver más →</span>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-icon">🏭</div>
+            <h3>Construcción industrial</h3>
+            <p>Galpones, plantas industriales y depósitos con estructuras certificadas para alta carga y uso intensivo.</p>
+            <span class="service-link">Ver más →</span>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-icon">🛣️</div>
+            <h3>Obras de infraestructura</h3>
+            <p>Viales, redes de servicio y urbanizaciones. Ejecutamos proyectos públicos y privados de gran escala.</p>
+            <span class="service-link">Ver más →</span>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-icon">✏️</div>
+            <h3>Diseño y proyecto</h3>
+            <p>Equipo de arquitectos e ingenieros que traducen tu idea en planos ejecutables con metodología BIM.</p>
+            <span class="service-link">Ver más →</span>
+          </article>
+
+          <article class="service-card fade-in">
+            <div class="service-icon">🔧</div>
+            <h3>Refacciones y reformas</h3>
+            <p>Renovaciones completas o parciales con mínima interrupción de tu actividad cotidiana o comercial.</p>
+            <span class="service-link">Ver más →</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+     <!-- ═══════════════════════════════════════════════════════════
+         GALERÍA DE PROYECTOS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="projects" aria-labelledby="projects-title" style="padding: clamp(4rem,9vw,8rem) 0; background: var(--c-bg);">
+      <div class="container">
+        <div class="fade-in" style="text-align:center; margin-bottom:3rem;">
+          <span class="section-label">Nuestro trabajo</span>
+          <h2 class="section-title" id="projects-title">Proyectos <span>realizados</span></h2>
+          <p class="section-subtitle" style="margin-inline:auto;">Una muestra de las obras que definen nuestra trayectoria en todo el país.</p>
+        </div>
+
+        <div style="display:grid; gap:1rem; grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr));">
+
+          <div class="project-card fade-in" style="border-radius:var(--radius-lg); overflow:hidden; position:relative; aspect-ratio:4/3; cursor:default;">
+            <img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=700&fit=crop&h=520"
+                 alt="Edificio residencial moderno"
+                 loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(17,24,39,.75) 0%,transparent 55%);pointer-events:none;"></div>
+            <div style="position:absolute;bottom:1.2rem;left:1.3rem;">
+              <p style="font-family:var(--ff-display);font-size:.75rem;font-weight:600;color:var(--c-accent);letter-spacing:.1em;text-transform:uppercase;">Residencial</p>
+              <p style="font-family:var(--ff-display);font-weight:700;color:#fff;font-size:1rem;margin-top:.15rem;">Torre Belgrano Norte</p>
+            </div>
+          </div>
+
+          <div class="project-card fade-in" style="border-radius:var(--radius-lg); overflow:hidden; position:relative; aspect-ratio:4/3; cursor:default;">
+            <img src="https://images.pexels.com/photos/236698/pexels-photo-236698.jpeg?auto=compress&cs=tinysrgb&w=700&fit=crop&h=520"
+                 alt="Complejo de oficinas corporativas"
+                 loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(17,24,39,.75) 0%,transparent 55%);pointer-events:none;"></div>
+            <div style="position:absolute;bottom:1.2rem;left:1.3rem;">
+              <p style="font-family:var(--ff-display);font-size:.75rem;font-weight:600;color:var(--c-accent);letter-spacing:.1em;text-transform:uppercase;">Comercial</p>
+              <p style="font-family:var(--ff-display);font-weight:700;color:#fff;font-size:1rem;margin-top:.15rem;">HQ Parque Empresarial</p>
+            </div>
+          </div>
+
+          <div class="project-card fade-in" style="border-radius:var(--radius-lg); overflow:hidden; position:relative; aspect-ratio:4/3; cursor:default;">
+            <img src="https://images.pexels.com/photos/1963557/pexels-photo-1963557.jpeg?auto=compress&cs=tinysrgb&w=700&fit=crop&h=520"
+                 alt="Planta industrial con estructura metálica"
+                 loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(17,24,39,.75) 0%,transparent 55%);pointer-events:none;"></div>
+            <div style="position:absolute;bottom:1.2rem;left:1.3rem;">
+              <p style="font-family:var(--ff-display);font-size:.75rem;font-weight:600;color:var(--c-accent);letter-spacing:.1em;text-transform:uppercase;">Industrial</p>
+              <p style="font-family:var(--ff-display);font-weight:700;color:#fff;font-size:1rem;margin-top:.15rem;">Planta Logística Sur</p>
+            </div>
+          </div>
+
+          <div class="project-card fade-in" style="border-radius:var(--radius-lg); overflow:hidden; position:relative; aspect-ratio:4/3; cursor:default;">
+            <img src="https://images.pexels.com/photos/157811/pexels-photo-157811.jpeg?auto=compress&cs=tinysrgb&w=700&fit=crop&h=520"
+                 alt="Puente de infraestructura vial"
+                 loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(17,24,39,.75) 0%,transparent 55%);pointer-events:none;"></div>
+            <div style="position:absolute;bottom:1.2rem;left:1.3rem;">
+              <p style="font-family:var(--ff-display);font-size:.75rem;font-weight:600;color:var(--c-accent);letter-spacing:.1em;text-transform:uppercase;">Infraestructura</p>
+              <p style="font-family:var(--ff-display);font-weight:700;color:#fff;font-size:1rem;margin-top:.15rem;">Viaducto Ruta 3</p>
+            </div>
+          </div>
+
+          <div class="project-card fade-in" style="border-radius:var(--radius-lg); overflow:hidden; position:relative; aspect-ratio:4/3; cursor:default;">
+            <img src="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=700&fit=crop&h=520"
+                 alt="Casa residencial moderna terminada"
+                 loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(17,24,39,.75) 0%,transparent 55%);pointer-events:none;"></div>
+            <div style="position:absolute;bottom:1.2rem;left:1.3rem;">
+              <p style="font-family:var(--ff-display);font-size:.75rem;font-weight:600;color:var(--c-accent);letter-spacing:.1em;text-transform:uppercase;">Residencial</p>
+              <p style="font-family:var(--ff-display);font-weight:700;color:#fff;font-size:1rem;margin-top:.15rem;">Casa Privada Nordelta</p>
+            </div>
+          </div>
+
+          <div class="project-card fade-in" style="border-radius:var(--radius-lg); overflow:hidden; position:relative; aspect-ratio:4/3; cursor:default;">
+            <img src="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg?auto=compress&cs=tinysrgb&w=700&fit=crop&h=520"
+                 alt="Obra en construcción con grúa"
+                 loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(17,24,39,.75) 0%,transparent 55%);pointer-events:none;"></div>
+            <div style="position:absolute;bottom:1.2rem;left:1.3rem;">
+              <p style="font-family:var(--ff-display);font-size:.75rem;font-weight:600;color:var(--c-accent);letter-spacing:.1em;text-transform:uppercase;">En obra</p>
+              <p style="font-family:var(--ff-display);font-weight:700;color:#fff;font-size:1rem;margin-top:.15rem;">Centro Comercial Oeste</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TESTIMONIOS
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="testimonials-header fade-in">
+          <span class="section-label">Lo que dicen</span>
+          <h2 class="section-title" id="testimonials-title">Clientes que <span>confían</span></h2>
+          <p class="section-subtitle">Más de 320 proyectos entregados a personas que pusieron su confianza en nosotros.</p>
+        </div>
+
+        <div class="testimonials-grid">
+
+          <article class="testimonial-card fade-in" aria-label="Testimonio de Marcela Rodríguez">
+            <div class="testimonial-quote" aria-hidden="true">"</div>
+            <p class="testimonial-text">Contratamos a Ruva para la ampliación de nuestra planta y superaron todas las expectativas. Cumplieron el plazo al día y la calidad estructural es impecable. Volvería a contratarlos sin dudar.</p>
+            <div class="testimonial-stars" aria-label="5 de 5 estrellas">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:var(--c-accent);">MR</div>
+              <div>
+                <p class="author-name">Marcela Rodríguez</p>
+                <p class="author-role">Directora de Operaciones · Grupo Fénix SA</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card fade-in" aria-label="Testimonio de Diego Llambi">
+            <div class="testimonial-quote" aria-hidden="true">"</div>
+            <p class="testimonial-text">Construimos nuestra casa con Ruva y fue la mejor decisión. El seguimiento de obra fue transparente semana a semana. Terminaron en tiempo y el resultado es exactamente lo que soñamos.</p>
+            <div class="testimonial-stars" aria-label="5 de 5 estrellas">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#8B9DC3;">DL</div>
+              <div>
+                <p class="author-name">Diego Llambi</p>
+                <p class="author-role">Cliente residencial · Buenos Aires</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card fade-in" aria-label="Testimonio de Carla Ibáñez">
+            <div class="testimonial-quote" aria-hidden="true">"</div>
+            <p class="testimonial-text">Reformamos nuestras oficinas sin interrumpir la operación. El equipo de Ruva trabajó fuera de horario de ser necesario. Profesionales de verdad, con compromiso real y resultados visibles.</p>
+            <div class="testimonial-stars" aria-label="5 de 5 estrellas">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#9B8EA8;">CI</div>
+              <div>
+                <p class="author-name">Carla Ibáñez</p>
+                <p class="author-role">Gerente Administrativo · MedCenter</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         CONTACTO
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-inner">
+
+          <!-- Info -->
+          <div class="fade-in">
+            <span class="section-label">Hablemos</span>
+            <h2 class="section-title" id="contact-title">Cotizá tu<br><span>proyecto hoy</span></h2>
+            <p class="section-subtitle">
+              Respondemos en menos de 24 horas. Contanos tu idea y te asesoramos sin costo ni compromiso.
+            </p>
+
+            <ul class="contact-info-list" aria-label="Datos de contacto">
+              <li class="contact-info-item">
+                <div class="contact-info-icon" aria-hidden="true">📍</div>
+                <div class="contact-info-text">
+                  <strong>Dirección</strong>
+                  <span>Av. Constitución 1840, Buenos Aires, Argentina</span>
+                </div>
+              </li>
+              <li class="contact-info-item">
+                <div class="contact-info-icon" aria-hidden="true">📞</div>
+                <div class="contact-info-text">
+                  <strong>Teléfono</strong>
+                  <span>+54 11 4832-7700</span>
+                </div>
+              </li>
+              <li class="contact-info-item">
+                <div class="contact-info-icon" aria-hidden="true">✉️</div>
+                <div class="contact-info-text">
+                  <strong>Email</strong>
+                  <span>obras@ruva.com.ar</span>
+                </div>
+              </li>
+              <li class="contact-info-item">
+                <div class="contact-info-icon" aria-hidden="true">🕐</div>
+                <div class="contact-info-text">
+                  <strong>Horario de atención</strong>
+                  <span>Lunes a viernes: 8:00 – 18:00 h</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Form -->
+          <div class="fade-in">
+            <form class="contact-form" id="contactForm" novalidate aria-label="Formulario de contacto">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fname">Nombre</label>
+                  <input type="text" id="fname" name="fname" class="form-control" placeholder="Juan" required autocomplete="given-name" />
+                </div>
+                <div class="form-group">
+                  <label for="lname">Apellido</label>
+                  <input type="text" id="lname" name="lname" class="form-control" placeholder="Pérez" required autocomplete="family-name" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="juan@empresa.com" required autocomplete="email" />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Teléfono (opcional)</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+54 11 1234-5678" autocomplete="tel" />
+              </div>
+
+              <div class="form-group">
+                <label for="service">Tipo de proyecto</label>
+                <select id="service" name="service" class="form-control form-select" required>
+                  <option value="" disabled selected>Seleccioná un servicio</option>
+                  <option>Construcción residencial</option>
+                  <option>Obras comerciales</option>
+                  <option>Construcción industrial</option>
+                  <option>Obras de infraestructura</option>
+                  <option>Diseño y proyecto</option>
+                  <option>Refacciones y reformas</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Contanos tu proyecto</label>
+                <textarea id="message" name="message" class="form-control" placeholder="Describí brevemente tu idea, ubicación y plazos estimados…" required></textarea>
+              </div>
+
+              <label class="form-checkbox">
+                <input type="checkbox" id="privacy" name="privacy" required />
+                Acepto la <a href="#" style="color:var(--c-accent-dk);text-decoration:underline;">política de privacidad</a> y el tratamiento de mis datos.
+              </label>
+
+              <div class="form-submit-wrap">
+                <button type="submit" class="btn btn-dark" style="width:100%;justify-content:center;">
+                  Enviar consulta →
+                </button>
+              </div>
+
+              <div class="form-toast" id="formToast" role="alert" aria-live="polite">
+                ✅ &nbsp;<strong>¡Consulta enviada!</strong>&nbsp;Te contactamos dentro de las 24 h.
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+   
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════ -->
+  <footer id="footer" aria-label="Pie de página">
+    <div class="container">
+      <div class="footer-inner">
+
+        <!-- Brand -->
+        <div>
+          <div class="footer-brand-name">RU<span>VA</span></div>
+          <p class="footer-brand-desc">Construimos con propósito. Obras civiles, arquitectura y proyectos industriales con más de 22 años de trayectoria.</p>
+          <nav class="footer-social" aria-label="Redes sociales">
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Links -->
+        <div class="footer-col">
+          <h5>Empresa</h5>
+          <ul>
+            <li><a href="#about">Quiénes somos</a></li>
+            <li><a href="#services">Servicios</a></li>
+            <li><a href="#">Proyectos</a></li>
+            <li><a href="#">Equipo</a></li>
+            <li><a href="#">Certificaciones</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Servicios</h5>
+          <ul>
+            <li><a href="#">Residencial</a></li>
+            <li><a href="#">Comercial</a></li>
+            <li><a href="#">Industrial</a></li>
+            <li><a href="#">Infraestructura</a></li>
+            <li><a href="#">Reformas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Términos de uso</a></li>
+            <li><a href="#">Condiciones</a></li>
+            <li><a href="#contact">Contacto</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-bottom">
+        <p>© 2025 Ruva Constructora. Todos los derechos reservados.</p>
+        <p>Hecho con ❤️ en Argentina · <a href="#">CUIT 30-XXXXXXXX-X</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-top" aria-label="Volver al inicio" title="Volver al inicio">↑</button>
+
+  <!-- ─── JAVASCRIPT ──────────────────────────────────────────── -->
+  <script>
+    // ── Header scroll effect ─────────────────────────────────────
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+      document.getElementById('back-top').classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    // ── Back to top ───────────────────────────────────────────────
+    document.getElementById('back-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ── Mobile nav ────────────────────────────────────────────────
+    const hamburger  = document.getElementById('hamburger');
+    const mobileNav  = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    function closeMobile() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // Close on Esc
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobile(); });
+
+    // ── Intersection Observer – fade-in ───────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.dataset.delay || 0;
+          setTimeout(() => entry.target.classList.add('visible'), Number(delay));
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    // Stagger cards in the same container
+    document.querySelectorAll('.fade-in').forEach((el, i) => {
+      // Check if siblings in same parent: add stagger
+      const siblings = el.parentElement.querySelectorAll('.fade-in');
+      if (siblings.length > 1) {
+        const sibIdx = Array.from(siblings).indexOf(el);
+        el.dataset.delay = sibIdx * 80;
+      }
+      observer.observe(el);
+    });
+
+    // ── Contact form ─────────────────────────────────────────────
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const fields  = this.querySelectorAll('[required]');
+      let   valid   = true;
+
+      fields.forEach(f => {
+        f.style.borderColor = '';
+        if (f.type === 'checkbox' && !f.checked) {
+          f.parentElement.style.outline = '2px solid #F87171';
+          valid = false;
+        } else if (!f.value.trim() && f.type !== 'checkbox') {
+          f.style.borderColor = '#F87171';
+          valid = false;
+        }
+      });
+
+      if (!valid) return;
+
+      // Simulate async send
+      const btn = this.querySelector('[type="submit"]');
+      btn.textContent = 'Enviando…';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('formToast').classList.add('show');
+        this.reset();
+        btn.textContent = 'Enviar consulta →';
+        btn.disabled = false;
+        setTimeout(() => document.getElementById('formToast').classList.remove('show'), 6000);
+      }, 1200);
+    });
+
+    // Clear individual error on input
+    document.querySelectorAll('.form-control').forEach(el => {
+      el.addEventListener('input', () => { el.style.borderColor = ''; });
+    });
+  </script>
+</body>
+</html>
