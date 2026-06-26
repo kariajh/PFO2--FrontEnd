@@ -1,10 +1,10 @@
 # PFO 2 - Prompt Engineering en Agentes de IA
 
-Autora: Ajhuacho Choque Karina
-Institucion: IFTS N.°29
-Materia: Desarrollo de Sistemas Web (Front End)
+- Autora: Ajhuacho Choque Karina
+- Institucion: IFTS N.°29
+- Materia: Desarrollo de Sistemas Web (Front End)
 
-Despliegue en Vercel: 
+Despliegue en Vercel: https://pfo-2-front-end-nine.vercel.app/
 
 ---
 
